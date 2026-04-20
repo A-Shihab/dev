@@ -1,0 +1,55 @@
+{% include "store/base.html" %} {% load crispy_forms_tags %} {%block content%}
+{%load static%}
+
+<body>
+  <style>
+    body {
+      background-color: gray;
+    }
+  </style>
+
+  <br />
+  <div class="container bg-white shadow-md p-5 form-layout">
+    <h3>Account Deletion</h3>
+    <hr>
+    <p>Are you sure you want to delete your account?</p>
+    {% comment %} <h5>Purchase your favourite item today!</h5> {% endcomment %}
+
+    {% comment %} {% if messages %} 
+        {% for message in messages %}
+            <div class="alert alert-danger alert-dismissible fade show" role="alert">
+                {{ message }}
+                <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+            </div>
+        {% endfor %}
+    {% endif %} {% endcomment %}
+    
+    {% comment %} <br /> {% endcomment %}
+
+    <form method="POST" autocomplete="off">
+      {% csrf_token %} 
+      <a
+        class="btn btn-danger navbar-btn text-white"
+        href="{% url 'delete-account' %}"
+      >
+        &nbsp; Delete your account
+      </a>
+
+      <br>
+      <br>
+
+      <a
+        class="btn btn-primary navbar-btn text-white"
+        href="{% url 'profile-management' %}"
+      >
+      <i class="fa fa-arrow-left" aria-hidden="true"></i>
+
+        &nbsp; Go back
+      </a>
+
+    </form>
+  </div>
+</body>
+<br />
+
+{%endblock%}

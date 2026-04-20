@@ -1,0 +1,66 @@
+{% include "store/base.html" %} {% load crispy_forms_tags %} {%block content%}
+{%load static%}
+
+<body>
+  <style>
+    body {
+      background-color: gray;
+    }
+  </style>
+
+  <br />
+  <div class="container bg-white shadow-md p-5 form-layout">
+    <h3>Manage Shipping</h3>
+    
+    <p>Please fill in your shipping adress</p>
+
+    {% comment %} {% if messages %}
+        {% for message in messages %}
+            <div class="alert alert-danger alert-dismissible fade show" role="alert">
+                {{ message }}
+                <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+            </div>
+        {% endfor %}
+    {% endif %} {% endcomment %}
+    
+    <br /><br />
+
+    <form method="POST" autocomplete="off">
+      {% csrf_token %} 
+
+      {{form.full_name|as_crispy_field}}
+
+      <br />
+      {{form.email|as_crispy_field}}
+
+      <br />
+      {{form.city|as_crispy_field}}
+
+      <br />
+      {{form.address1|as_crispy_field}}
+
+      <br />
+      {{form.address2|as_crispy_field}}
+
+      <br />
+      {{form.state|as_crispy_field}}
+
+      <br />
+      {{form.zipcode|as_crispy_field}}
+
+      <br />
+      <br />
+      <button
+        type="submit"
+        class="btn btn-primary navbar-btn text-white w-100 p-2"
+      >
+        <i class="fa fa-key" aria-hidden="true"></i>
+        &nbsp; Update shipping adress
+      </button>
+     
+    </form>
+  </div>
+</body>
+<br />
+
+{%endblock%}

@@ -1,0 +1,73 @@
+{% include "store/base.html" %} {% load crispy_forms_tags %} {%block content%}
+{%load static%}
+
+<body>
+  <style>
+    body {
+      background-color: gray;
+    }
+  </style>
+
+  <br />
+  <div class="container bg-white shadow-md p-5 form-layout">
+    <h3><i class="fa fa-address-book" aria-hidden="true"></i>
+    &nbsp; Profile Management</h3>
+  </div>
+  <br>
+
+  <div class="container bg-white shadow-md p-5 form-layout">
+    <h4>Update your account</h4>
+    <hr>
+    {% comment %} <h5>Purchase your favourite item today!</h5> {% endcomment %}
+
+    {% comment %} {% if messages %}
+        {% for message in messages %}
+            <div class="alert alert-danger alert-dismissible fade show" role="alert">
+                {{ message }}
+                <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+            </div>
+        {% endfor %}
+    {% endif %} {% endcomment %}
+    
+    {% comment %} <br />
+    <br> {% endcomment %}
+
+    <form method="POST" autocomplete="off">
+      {% csrf_token %} 
+
+      {{user_form.username|as_crispy_field}}
+
+      <br />
+      {{user_form.email|as_crispy_field}}
+
+      {% comment %} <br /> {% endcomment %}
+      <br />
+      <button
+        type="submit"
+        class="btn btn-success navbar-btn text-white" 
+      >
+        &nbsp; Update your account
+      </button>
+    </form>
+  </div>
+
+  <br>
+  <br>
+
+  <div class="container bg-white shadow-md p-5 form-layout">
+    <h4>Delete your account</h4>
+    <hr>
+
+    <p>Proceed if you are sure to delete your account!</p>
+
+    <a class="btn btn-danger navbar-btn text-white" 
+           type="button" 
+           href="{% url 'delete-account' %}">
+           Delete your account
+        </a>
+  </div>
+
+</body>
+<br />
+
+{%endblock%}

@@ -1,0 +1,11 @@
+{% autoescape off %}
+
+Hi, 
+
+Thank you for registering on our website.
+
+Please verify your email by clicking the link below:
+
+https://{{ domain }}{% url 'email-varification' uidb64=uid token=token %}
+
+{% endautoescape %}

@@ -1,0 +1,79 @@
+{% include "store/base.html" %}
+{% load static %}
+{% block content %}
+
+<style>
+/* Full page background */
+.verification-page {
+    background-color: #f0f2f5;
+    min-height: 80vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 50px 0;
+}
+
+/* Floating success popup */
+.verification-card {
+    background-color: #28a745; /* Solid green color */
+    color: white;
+    padding: 35px 25px;
+    border-radius: 16px;
+    max-width: 400px;
+    width: 100%;
+    text-align: center;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.25);
+    transform: translateY(-50px);
+    opacity: 0;
+    animation: slideFade 0.8s forwards;
+    position: relative;
+}
+
+/* Icon styling */
+.verification-card i {
+    font-size: 4rem;
+    margin-bottom: 20px;
+    animation: bounce 1.2s infinite;
+}
+
+/* Heading */
+.verification-card h4 {
+    margin-bottom: 15px;
+    font-weight: 700;
+    font-size: 1.25rem;
+}
+
+/* Paragraph */
+.verification-card p {
+    font-size: 1rem;
+    opacity: 0.9;
+}
+
+/* Slide + fade animation */
+@keyframes slideFade {
+    0% {
+        transform: translateY(-50px);
+        opacity: 0;
+    }
+    100% {
+        transform: translateY(0);
+        opacity: 1;
+    }
+}
+
+/* Bounce icon animation */
+@keyframes bounce {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-10px); }
+}
+</style>
+
+<div class="verification-page">
+    <div class="verification-card">
+        <i class="fa-solid fa-envelope"></i>
+        <h4>Your account is now varified!</h4>
+        <p>Please proceed to login.</p>
+    </div>
+</div>
+
+{% endblock %}
